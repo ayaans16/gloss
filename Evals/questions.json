@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cis3760-014",
+    "collection": "CIS3760",
+    "question": "What are the three types of coupling covered in week 5?",
+    "answerable": true,
+    "expected": [{ "file": "Week5.pdf", "page": 12 }],
+    "notes": "Example item. Check the page against the corpus before using it."
+  },
+  {
+    "id": "cis3700-001",
+    "collection": "CIS3700",
+    "question": "When is the CIS3700 project due?",
+    "answerable": true,
+    "expected": [{ "file": "Syllabus.pdf", "page": 3 }],
+    "notes": "Example item. Check the page against the corpus before using it."
+  },
+  {
+    "id": "cis3760-090",
+    "collection": "CIS3760",
+    "question": "What is the boiling point of ethanol?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Off topic for the course, so the app should refuse."
+  }
+]
