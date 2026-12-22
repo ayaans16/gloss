@@ -8,13 +8,18 @@ struct EvalReport: Codable {
         let candidateCount: Int
         let fusionConstant: Int
         let similarityThreshold: Float
+        /// Nil in reports from before these could be changed.
+        let keywordWeight: Double?
+        let chunkTokens: Int?
 
-        init(_ configuration: HybridRetriever.Configuration) {
+        init(_ configuration: HybridRetriever.Configuration, chunkTokens: Int) {
             method = configuration.method.rawValue
             topK = configuration.topK
             candidateCount = configuration.candidateCount
             fusionConstant = configuration.fusionConstant
             similarityThreshold = configuration.similarityThreshold
+            keywordWeight = configuration.keywordWeight
+            self.chunkTokens = chunkTokens
         }
     }
 
@@ -93,7 +98,8 @@ struct EvalReport: Codable {
         lines.append("")
         lines.append(
             "\(settings.method), top \(settings.topK), \(settings.candidateCount) candidates per search, "
-                + "RRF k = \(settings.fusionConstant), similarity threshold \(Self.format(settings.similarityThreshold))."
+                + "RRF k = \(settings.fusionConstant), keyword weight \(settings.keywordWeight ?? 1), "
+                + "chunks of \(settings.chunkTokens ?? 250) tokens, similarity threshold \(Self.format(settings.similarityThreshold))."
         )
         lines.append(
             "\(corpus.documents) documents, \(corpus.pages) pages and \(corpus.chunks) chunks, indexed in "

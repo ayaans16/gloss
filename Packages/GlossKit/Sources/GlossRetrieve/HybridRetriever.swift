@@ -11,18 +11,25 @@ public protocol Retriever: Sendable {
 public struct HybridRetriever: Retriever {
     public struct Configuration: Hashable, Sendable {
         public enum Method: String, CaseIterable, Hashable, Sendable {
+            /// Keyword matches in order, then vector matches to fill what's left.
+            case keywordFirst = "keyword-first"
+            /// Both lists merged with reciprocal rank fusion.
             case hybrid
             case vector
             case keyword
         }
 
-        public var method = Method.hybrid
+        /// On the M4 eval, any weight given to vector ranks pushed better keyword
+        /// matches out of the top five.
+        public var method = Method.keywordFirst
         /// Passages kept after fusion.
         public var topK = 5
         /// Results taken from each of vector and keyword search before fusion.
         public var candidateCount = 20
         /// The k in 1 / (k + rank).
         public var fusionConstant = 60
+        /// How much a keyword rank counts in fusion. A vector rank counts as 1.
+        public var keywordWeight = 1.0
         /// A question with no keyword match counts as found only if some
         /// passage is at least this similar. On the M2 baseline nearly every
         /// question had a keyword match, so this rarely decides anything.
@@ -62,9 +69,13 @@ public struct HybridRetriever: Retriever {
         )
 
         let vectorIDs = vectorMatches?.map(\.chunkID) ?? []
-        let fused = RankFusion
-            .fuse([vectorIDs, keywordMatches], k: configuration.fusionConstant)
-            .prefix(configuration.topK)
+        let ranked = method == .keywordFirst
+            ? RankFusion.concatenate([keywordMatches, vectorIDs])
+            : RankFusion.fuse(
+                [(vectorIDs, 1), (keywordMatches, configuration.keywordWeight)],
+                k: configuration.fusionConstant
+            )
+        let fused = ranked.prefix(configuration.topK)
         let passages = try await store.passages(for: fused.map(\.chunkID))
 
         let scores = Dictionary(uniqueKeysWithValues: fused.map { ($0.chunkID, $0.score) })

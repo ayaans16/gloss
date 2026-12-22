@@ -56,7 +56,12 @@ struct GlossEval {
         let embedder = NLContextualEmbedder()
 
         print("Indexing \(options.corpus.path(percentEncoded: false))…")
-        let (summary, collections) = try await Corpus.index(options.corpus, into: store, embedder: embedder)
+        let (summary, collections) = try await Corpus.index(
+            options.corpus,
+            into: store,
+            embedder: embedder,
+            chunker: options.chunker
+        )
         let fileNames = Set(try await store.documents().map(\.fileName))
         try check(questions, corpus: (fileNames, Set(collections.keys)))
         print("Indexed \(summary.documents) documents and \(summary.pages) pages in \(String(format: "%.1f", summary.indexingSeconds)) s.")
@@ -104,7 +109,7 @@ struct GlossEval {
             date: .now,
             commit: Git.shortCommit(),
             hasUncommittedChanges: Git.hasUncommittedChanges(),
-            settings: EvalReport.Settings(options.configuration),
+            settings: EvalReport.Settings(options.configuration, chunkTokens: options.chunker.targetTokens),
             corpus: summary,
             metrics: RetrievalMetrics(outcomes: outcomes, topK: options.configuration.topK),
             thresholds: ThresholdResult.sweep(outcomes, countingKeywords: true),

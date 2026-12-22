@@ -11,19 +11,13 @@ public struct PageCleaner: Sendable {
     /// Only remove headers and footers from files with real pages. In notes split
     /// by section, "Week 1", "Week 2" are headings, not page numbers.
     public func clean(_ pages: [ExtractedPage], removingHeadersAndFooters: Bool) -> [ExtractedPage] {
-        let pageLines = pages.map { lines(of: $0.text) }
-        let repeated = removingHeadersAndFooters
-            ? repeatedEdgeKeys(in: pageLines, numbers: pages.map(\.number))
-            : []
-
+        var pageLines = pages.map { lines(of: $0.text) }
+        if removingHeadersAndFooters {
+            removeHeadersAndFooters(from: &pageLines, numbers: pages.map(\.number))
+        }
         return zip(pages, pageLines).map { page, lines in
             var page = page
-            let edges = edgeIndices(of: lines)
-            let kept = lines.indices.filter { index in
-                !edges.contains(index)
-                    || repeated.isDisjoint(with: keys(for: lines[index], pageNumber: page.number))
-            }
-            page.text = joinLines(kept.map { lines[$0] })
+            page.text = joinLines(lines)
             return page
         }
     }
@@ -91,6 +85,22 @@ public struct PageCleaner: Sendable {
     private static let softHyphen: Character = "\u{AD}"
 
     // MARK: - Headers and footers
+
+    /// Taking lines off the edge brings the next ones to it, so this repeats
+    /// until it has worked through headers of any height.
+    private func removeHeadersAndFooters(from pageLines: inout [[String]], numbers: [Int]) {
+        while true {
+            let repeated = repeatedEdgeKeys(in: pageLines, numbers: numbers)
+            guard !repeated.isEmpty else { return }
+            for (page, number) in numbers.enumerated() {
+                let lines = pageLines[page]
+                let edges = edgeIndices(of: lines)
+                pageLines[page] = lines.indices
+                    .filter { !edges.contains($0) || repeated.isDisjoint(with: keys(for: lines[$0], pageNumber: number)) }
+                    .map { lines[$0] }
+            }
+        }
+    }
 
     private func edgeIndices(of lines: [String]) -> Set<Int> {
         let nonEmpty = lines.indices.filter { !lines[$0].isEmpty }

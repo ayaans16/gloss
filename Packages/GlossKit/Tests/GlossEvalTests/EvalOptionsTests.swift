@@ -18,7 +18,7 @@ import Testing
     @Test func readsEveryOption() throws {
         let options = try EvalOptions(arguments: [
             "--corpus", "Evals/corpus", "--questions", "mine.json", "--results", "out",
-            "--method", "keyword", "--top-k", "8", "--threshold", "0.85", "--answers", "--no-report",
+            "--method", "keyword", "--top-k", "8", "--threshold", "0.85", "--keyword-weight", "2", "--chunk-size", "150", "--answers", "--no-report",
         ])
         #expect(options.corpus.relativePath == "Evals/corpus")
         #expect(options.questions.relativePath == "mine.json")
@@ -28,6 +28,9 @@ import Testing
         #expect(options.configuration.similarityThreshold == 0.85)
         #expect(!options.writesReport)
         #expect(options.generatesAnswers)
+        #expect(options.configuration.keywordWeight == 2)
+        #expect(options.chunker.targetTokens == 150)
+        #expect(options.chunker.maxTokens == 250)
     }
 
     @Test(arguments: [

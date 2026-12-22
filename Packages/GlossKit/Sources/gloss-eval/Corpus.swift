@@ -1,6 +1,7 @@
 import Foundation
 import GlossCore
 import GlossIndex
+import GlossIngest
 
 /// Imports a folder of documents into a store and indexes them.
 enum Corpus {
@@ -34,7 +35,8 @@ enum Corpus {
     static func index(
         _ root: URL,
         into store: GlossStore,
-        embedder: any Embedder
+        embedder: any Embedder,
+        chunker: Chunker
     ) async throws -> (summary: Summary, collections: [String: CollectionID]) {
         var collections: [String: CollectionID] = [:]
         for entry in try contents(of: root) {
@@ -53,7 +55,7 @@ enum Corpus {
         guard !documents.isEmpty else { throw CorpusError.empty(root) }
 
         let start = ContinuousClock.now
-        await DocumentIndexer(store: store, embedder: embedder).indexPendingDocuments()
+        await DocumentIndexer(store: store, embedder: embedder, chunker: chunker).indexPendingDocuments()
         let elapsed = ContinuousClock.now - start
 
         let indexed = try await store.documents()

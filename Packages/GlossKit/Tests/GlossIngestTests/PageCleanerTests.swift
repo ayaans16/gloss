@@ -55,6 +55,19 @@ struct PageCleanerTests {
             """])
     }
 
+    @Test func dropsHeadersOfAnyHeight() {
+        let bodies = ["Coupling is dependence.", "Cohesion is focus.", "Modules hide decisions.", "Tests find faults."]
+        let pages = bodies.enumerated().map { index, body in
+            ExtractedPage(
+                number: index + 1,
+                text: "NIST SP 800-63B-4\nJuly 2025\nDigital Identity Guidelines\nAuthentication\n\n\(body)\n\(index + 1)",
+                isOCR: false
+            )
+        }
+
+        #expect(PageCleaner().clean(pages, removingHeadersAndFooters: true).map(\.text) == bodies)
+    }
+
     @Test func dropsRepeatedHeadersAndPageNumbers() {
         let cleaned = clean(
             "CIS3760 Week 5\nCoupling\nHow modules depend on each other.\nPage 1 of 4",

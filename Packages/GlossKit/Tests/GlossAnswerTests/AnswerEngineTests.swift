@@ -99,6 +99,24 @@ import Testing
         }
     }
 
+    @Test func aQuestionAboutSomethingElseNeverReachesTheModel() async throws {
+        let generator = FakeGenerator([GlossAnswer(answer: "Port 22 [S1].", citations: [], notFound: false)])
+        let engine = AnswerEngine(retriever: FakeRetriever(passages), generator: generator)
+        var outcome: AnswerOutcome?
+        for try await event in engine.answer("What port does SSH use?", in: .allDocuments) {
+            if case .finished(let finished) = event { outcome = finished }
+        }
+        #expect(outcome == .notFound)
+        #expect(generator.prompts.isEmpty)
+    }
+
+    @Test func anAnswerWithANumberFromElsewhereLosesItsCitations() async throws {
+        let generator = FakeGenerator([GlossAnswer(answer: "It takes 78 days [S1].", citations: [], notFound: false)])
+        let events = try await events(generator, FakeRetriever(passages))
+        let expected = CitedAnswer(segments: [.text("It takes 78 days.")], sources: [])
+        #expect(events.last == .finished(.unsupported(expected)))
+    }
+
     @Suite struct FollowUps {
         let previous = Exchange(question: "What is coupling?", answer: "How much modules depend on each other.")
         let answer = GlossAnswer(answer: "Changes spread [S1].", citations: ["S1"], notFound: false)

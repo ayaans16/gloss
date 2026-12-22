@@ -1,0 +1,114 @@
+[
+  {
+    "id": "new-01",
+    "collection": null,
+    "question": "What is the maximum fine for a HIPAA violation?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-02",
+    "collection": null,
+    "question": "What is Kubernetes used for?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-03",
+    "collection": null,
+    "question": "How do I write unit tests in Python?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-04",
+    "collection": null,
+    "question": "What is the default subnet mask of a class C network?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-05",
+    "collection": null,
+    "question": "How is TLS 1.3 faster than TLS 1.2?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-06",
+    "collection": null,
+    "question": "When was the Hubble telescope launched?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-07",
+    "collection": null,
+    "question": "Who designed the landing system of the Curiosity rover?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-08",
+    "collection": null,
+    "question": "Which company makes the YubiKey?",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-09",
+    "collection": null,
+    "question": "what is the average salary of a systems engineer",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-10",
+    "collection": null,
+    "question": "how long does it take to fly to mars",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-11",
+    "collection": null,
+    "question": "how many people work at nasa",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-12",
+    "collection": null,
+    "question": "what is a rainbow table attack",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-13",
+    "collection": null,
+    "question": "how much does a penetration test cost",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-14",
+    "collection": null,
+    "question": "which antivirus should i install",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-15",
+    "collection": null,
+    "question": "how do i recover files after ransomware",
+    "answerable": false,
+    "expected": []
+  },
+  {
+    "id": "new-16",
+    "collection": null,
+    "question": "what is the cheapest cloud storage for photos",
+    "answerable": false,
+    "expected": []
+  }
+]

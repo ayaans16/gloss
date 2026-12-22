@@ -14,7 +14,7 @@ import Testing
             date: date,
             commit: commit,
             hasUncommittedChanges: dirty,
-            settings: .init(HybridRetriever.Configuration()),
+            settings: .init(HybridRetriever.Configuration(), chunkTokens: 250),
             corpus: Corpus.Summary(documents: 1, pages: 10, chunks: 20, indexingSeconds: 2),
             metrics: RetrievalMetrics(outcomes: outcomes, topK: 5),
             thresholds: ThresholdResult.sweep(outcomes, countingKeywords: true),

@@ -23,6 +23,17 @@ import Testing
         #expect(RankFusion.fuse([[a, b], [c, d]], k: 60).map(\.chunkID) == [a, c, b, d])
     }
 
+    @Test func aHeavierListCountsForMore() {
+        #expect(RankFusion.fuse([([a, b], 1), ([c, d], 3)], k: 60).map(\.chunkID) == [c, d, a, b])
+    }
+
+    @Test func concatenatingKeepsEachListInOrder() {
+        let ranked = RankFusion.concatenate([[b, a], [c, b, d]])
+        #expect(ranked.map(\.chunkID) == [b, a, c, d])
+        let scores: [Double] = [1, 1.0 / 2, 1.0 / 3, 1.0 / 4]
+        #expect(ranked.map(\.score) == scores)
+    }
+
     @Test func handlesEmptyLists() {
         #expect(RankFusion.fuse([[], []], k: 60).isEmpty)
         #expect(RankFusion.fuse([[a], []], k: 60).map(\.chunkID) == [a])

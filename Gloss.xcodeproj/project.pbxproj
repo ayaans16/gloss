@@ -11,17 +11,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		4BDD7C7FFBE2533B6E9B9B19 /* Gloss.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Gloss.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BDD7C7FFBE2533B6E9B9B19 /* Gloss.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gloss.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F9A461A3B8012EA188DC34C /* GlossKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GlossKit; path = Packages/GlossKit; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		67E8EE6E681379046AA48E1E /* Gloss */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = Gloss;
 			sourceTree = "<group>";
 		};
@@ -155,6 +151,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z97PYFS7YV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -180,6 +177,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z97PYFS7YV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

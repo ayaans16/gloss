@@ -146,13 +146,14 @@ The pipeline has seven stages. Indexing runs the first four once per document. A
 5. **Retrieve.**
    - Vector search: embed the question, then run a vDSP matrix-vector product for cosine similarity and take the top 20.
    - Keyword search: an FTS5 BM25 query for the top 20.
-   - Fuse the two lists with reciprocal rank fusion (k = 60) and keep the top 5 (configurable).
+   - Take the keyword matches in order, then fill what’s left with vector matches, and keep the top 5 (configurable). The original plan was reciprocal rank fusion (k = 60). In the M4 experiments it pushed better keyword matches out of the top 5, so it’s now only an option in `gloss-eval`.
    - Relevance gate: if the best cosine score is below the threshold and BM25 returns nothing, treat the question as not found. Set the threshold from the M2 eval baseline.
 6. **Answer.** Build the prompt: instructions, then the sources labelled S1 to S5, each with a header like `Lecture 7.pdf, p. 14`, then the question.
    - If the prompt is over the token budget, drop the lowest-ranked source until it fits.
    - Start a fresh `LanguageModelSession` per question, prewarm it when the Ask screen appears, and stream a `GlossAnswer`.
    - For a follow-up, first rewrite it as a standalone question using the previous question and answer, then retrieve with that. Sources are retrieved again for every question, and earlier answers are never cited as a source.
-7. **Validate citations.** Discard any label that isn’t in the set of sources sent. Map the remaining labels to chunk, document, page and offsets. If the answer has text but no valid citations, label it “No supporting source” and show the retrieved passages underneath.
+7. **Check names and numbers.** The model sometimes answers from memory and cites an unrelated page. If the question names something that no source mentions, treat it as not found without asking the model. If the answer contains a name or number that no source contains, label it “No supporting source”.
+8. **Validate citations.** Discard any label that isn’t in the set of sources sent. Map the remaining labels to chunk, document, page and offsets. If the answer has text but no valid citations, label it “No supporting source” and show the retrieved passages underneath.
 
 The structured output type:
 
@@ -218,6 +219,7 @@ Follow-up questions add `"follows": "<id>"`, naming the question they build on. 
 | Citation validity | Share of shown citations that point to a retrieved chunk | 100% |
 | Citation correctness | Share of answers citing at least one expected page | 0.75 or higher |
 | Not-found accuracy | Unanswerable questions refused, plus answerable ones not wrongly refused | 0.80 or higher |
+| Unanswerable refused | Share of unanswerable questions refused. Not-found accuracy hides this: with one unanswerable question in five, never refusing scores 0.80 | Track only |
 | Answer latency | p50 and p95, question to complete answer, on an iPhone 15 Pro | p50 under 3 s |
 | Index throughput | Pages per minute | Track only |
 
@@ -265,8 +267,8 @@ Work goes in six milestones, built and reviewed one at a time. A milestone is do
 
 **Open questions**
 
-- [x] What relevance threshold to use. Set it from the M2 baseline. The baseline showed that every unanswerable question has some keyword match, so the gate as specified never refuses, and similarity alone barely separates the two groups (0.82–0.92 unanswerable, 0.86–0.95 answerable). Decision: keep the gate as specified, let the model’s `notFound` handle refusals in M3, and revisit the gate in M4.
+- [x] What relevance threshold to use. Set it from the M2 baseline. The baseline showed that every unanswerable question has some keyword match, so the gate as specified never refuses, and similarity alone barely separates the two groups (0.82–0.92 unanswerable, 0.86–0.95 answerable). Decision: keep the gate as specified, let the model’s `notFound` handle refusals in M3, and revisit the gate in M4. M4 left the gate alone and added the names and numbers check instead.
 - [ ] What the on-device model’s context window is in iOS 27. Confirm it and set the default token budget. The app reads the window at runtime and by default gives the prompt all of it except 600 tokens kept for the answer. macOS 26.6 reports 4,096 tokens. An iPhone on iOS 27 hasn’t been checked.
-- [ ] Is `NLContextualEmbedding` good enough, or is a Core AI embedder worth the size? Decide after M4.
+- [ ] Is `NLContextualEmbedding` good enough, or is a Core AI embedder worth the size? On the M4 eval, vector search alone finds an expected page for 39% of questions, against 89% for keyword search, and merging the two makes results worse. It isn’t good enough to lead. Whether another embedder is worth it depends on questions that share few words with the documents, which the eval set has too few of.
 - [ ] Should the index be in iCloud backups, or rebuilt from the files after a restore?
 - [ ] Are collections required, or optional with an “All documents” default?

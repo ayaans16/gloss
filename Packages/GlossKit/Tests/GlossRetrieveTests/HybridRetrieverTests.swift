@@ -18,9 +18,17 @@ import Testing
         ])
     }
 
+    @Test func keywordMatchesComeBeforeVectorMatches() async throws {
+        // By meaning, this is closest to the page on sorting.
+        let result = try await fixture.retriever().retrieve("sorting CIS3760", in: .allDocuments)
+
+        #expect(result.sources.prefix(2) == ["Design.txt p3", "Algorithms.txt p1"])
+        #expect(result.passages.first?.vectorRank != 1)
+    }
+
     @Test func defaultsFollowThePipelineDesign() {
         let configuration = HybridRetriever.Configuration()
-        #expect(configuration.method == .hybrid)
+        #expect(configuration.method == .keywordFirst)
         #expect(configuration.topK == 5)
         #expect(configuration.candidateCount == 20)
         #expect(configuration.fusionConstant == 60)

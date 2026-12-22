@@ -23,7 +23,8 @@ public struct Exchange: Hashable, Sendable {
 
 public enum AnswerOutcome: Hashable, Sendable {
     case answered(CitedAnswer)
-    /// The model wrote an answer but cited none of the passages it was given.
+    /// The model wrote an answer but cited none of the passages it was given,
+    /// or it contains names or numbers that aren't in them.
     case unsupported(CitedAnswer)
     case notFound
 }
@@ -113,6 +114,9 @@ public struct AnswerEngine: Sendable {
             tokenCount: generator.tokenCount
         )
 
+        let grounding = GroundingCheck(sources: prompt.sources)
+        guard !grounding.isAboutSomethingElse(question) else { return .notFound }
+
         var latest = GlossAnswer(answer: "", citations: [], notFound: true)
         for try await answer in generator.answer(instructions: prompt.instructions, prompt: prompt.text) {
             latest = answer
@@ -123,6 +127,10 @@ public struct AnswerEngine: Sendable {
 
         let answer = validator.validate(latest, sources: prompt.sources)
         if latest.notFound || answer.plainText.isEmpty { return .notFound }
-        return answer.sources.isEmpty ? .unsupported(answer) : .answered(answer)
+        if answer.sources.isEmpty { return .unsupported(answer) }
+        guard grounding.supports(answer.plainText) else {
+            return .unsupported(CitedAnswer(segments: [.text(answer.plainText)], sources: []))
+        }
+        return .answered(answer)
     }
 }
