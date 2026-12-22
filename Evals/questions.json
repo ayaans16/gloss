@@ -1,26 +1,1174 @@
 [
   {
-    "id": "cis3760-014",
-    "collection": "CIS3760",
-    "question": "What are the three types of coupling covered in week 5?",
+    "id": "nist145-01",
+    "collection": "Security",
+    "question": "How does NIST define cloud computing?",
     "answerable": true,
-    "expected": [{ "file": "Week5.pdf", "page": 12 }],
-    "notes": "Example item. Check the page against the corpus before using it."
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 6
+      }
+    ]
   },
   {
-    "id": "cis3700-001",
-    "collection": "CIS3700",
-    "question": "When is the CIS3700 project due?",
+    "id": "nist145-02",
+    "collection": "Security",
+    "question": "How many service models and deployment models does the NIST cloud model have?",
     "answerable": true,
-    "expected": [{ "file": "Syllabus.pdf", "page": 3 }],
-    "notes": "Example item. Check the page against the corpus before using it."
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 6
+      }
+    ]
   },
   {
-    "id": "cis3760-090",
-    "collection": "CIS3760",
+    "id": "nist145-03",
+    "collection": "Security",
+    "question": "What does rapid elasticity mean for a cloud service?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "nist145-04",
+    "collection": "Security",
+    "question": "With IaaS, which parts of the stack does the customer still control?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "nist145-05",
+    "collection": "Security",
+    "question": "What is a community cloud?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "nist145-06",
+    "collection": "Security",
+    "question": "Which law gave NIST the authority to write the cloud computing definition?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "nist145-07",
+    "collection": "Security",
+    "question": "What is the difference between the physical layer and the abstraction layer of a cloud infrastructure?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "nist145-08",
+    "collection": "Security",
+    "question": "What is cloud bursting used for in a hybrid cloud?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "nist63b-01",
+    "collection": "Security",
+    "question": "What is the minimum length for a password that is the only factor?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "nist63b-02",
+    "collection": "Security",
+    "question": "Can a website force me to change my password every few months?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "nist63b-03",
+    "collection": "Security",
+    "question": "Should sites let me paste a password from my password manager?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "nist63b-04",
+    "collection": "Security",
+    "question": "What should a new password be compared against when someone sets it?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "nist63b-05",
+    "collection": "Security",
+    "question": "How long does the salt for a stored password have to be?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "id": "nist63b-06",
+    "collection": "Security",
+    "question": "Are security questions like the name of your first pet allowed when choosing a password?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "nist63b-07",
+    "collection": "Security",
+    "question": "Which Unicode normalization should be applied to a password before hashing it?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "nist63b-08",
+    "collection": "Security",
+    "question": "At AAL2, how long can a session last before reauthentication, and what is the idle timeout?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "nist63b-09",
+    "collection": "Security",
+    "question": "What is the longest an AAL1 session should go before the user has to reauthenticate?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "nist63b-10",
+    "collection": "Security",
+    "question": "What is the upper limit on consecutive failed authentication attempts?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 41
+      }
+    ]
+  },
+  {
+    "id": "nist63b-11",
+    "collection": "Security",
+    "question": "What false match rate does a biometric system need to achieve?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 43
+      }
+    ]
+  },
+  {
+    "id": "nist63b-12",
+    "collection": "Security",
+    "question": "Why isn't a biometric match enough on its own to authenticate someone?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 42
+      },
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 43
+      }
+    ]
+  },
+  {
+    "id": "nist63b-13",
+    "collection": "Security",
+    "question": "What kind of keys and cryptography must AAL3 authenticators use?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 19
+      }
+    ]
+  },
+  {
+    "id": "nist63b-14",
+    "collection": "Security",
+    "question": "What wait times between failed login attempts does the guideline suggest?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 42
+      }
+    ]
+  },
+  {
+    "id": "nist63b-15",
+    "collection": "Security",
+    "question": "What are the reauthentication timeouts at AAL3?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 20
+      }
+    ]
+  },
+  {
+    "id": "nist63b-16",
+    "collection": "Security",
+    "question": "Are one-time codes that you type in by hand phishing-resistant?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 46
+      }
+    ]
+  },
+  {
+    "id": "nist63b-17",
+    "collection": "Security",
+    "question": "What are the two recognized methods of phishing resistance?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 46
+      }
+    ]
+  },
+  {
+    "id": "nist63b-18",
+    "collection": "Security",
+    "question": "How much randomness does a saved recovery code need?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 58
+      }
+    ]
+  },
+  {
+    "id": "nist63b-19",
+    "collection": "Security",
+    "question": "How many digits does a recovery code sent by email or text need?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 59
+      }
+    ]
+  },
+  {
+    "id": "nist63b-20",
+    "collection": "Security",
+    "question": "How often does the nonce of a time-based one-time password have to change?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 35
+      }
+    ]
+  },
+  {
+    "id": "nist63b-21",
+    "collection": "Security",
+    "question": "What warning signs should be checked before sending a code by text message or phone call?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 33
+      }
+    ]
+  },
+  {
+    "id": "nist63b-22",
+    "collection": "Security",
+    "question": "What happens when someone tries to sign in with an expired authenticator?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 62
+      }
+    ]
+  },
+  {
+    "id": "nist63b-23",
+    "collection": "Security",
+    "question": "Where in a browser should session secrets not be stored?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 65
+      }
+    ]
+  },
+  {
+    "id": "nist63b-24",
+    "collection": "Security",
+    "question": "How long do session secrets have to be?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 65
+      }
+    ]
+  },
+  {
+    "id": "nist63b-25",
+    "collection": "Security",
+    "question": "What must be true of cookies used to maintain a session?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 66
+      }
+    ]
+  },
+  {
+    "id": "nist63b-26",
+    "collection": "Security",
+    "question": "Which government smart cards provide phishing resistance through channel binding?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 46
+      },
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 47
+      }
+    ]
+  },
+  {
+    "id": "nist61-01",
+    "collection": "Security",
+    "question": "Which earlier publication does the new incident response guide replace?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "nist61-02",
+    "collection": "Security",
+    "question": "What are the six CSF 2.0 Functions?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "nist61-03",
+    "collection": "Security",
+    "question": "Which Functions make up incident response itself in the new life cycle model?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "nist61-04",
+    "collection": "Security",
+    "question": "Why did NIST move away from the old circular incident response life cycle?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "nist61-05",
+    "collection": "Security",
+    "question": "Which phase of the old life cycle corresponds to the Detect Function?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "nist61-06",
+    "collection": "Security",
+    "question": "What does the leadership team do during incident response?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 15
+      }
+    ]
+  },
+  {
+    "id": "nist61-07",
+    "collection": "Security",
+    "question": "Why might human resources get involved in a security incident?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "nist61-08",
+    "collection": "Security",
+    "question": "What is the shared responsibility model with cloud and internet service providers?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "nist61-09",
+    "collection": "Security",
+    "question": "What can legal experts review as part of incident response?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 15
+      }
+    ]
+  },
+  {
+    "id": "nist61-10",
+    "collection": "Security",
+    "question": "What are incident response playbooks for?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "nist61-11",
+    "collection": "Security",
+    "question": "What do the R, C and N labels mean in the community profile?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "nist61-12",
+    "collection": "Security",
+    "question": "What do the High, Medium and Low priorities mean in the community profile?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "nist61-13",
+    "collection": "Security",
+    "question": "What should an incident response policy cover?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 16
+      },
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "nist61-14",
+    "collection": "Security",
+    "question": "When should law enforcement and regulators be notified about an incident?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 39
+      }
+    ]
+  },
+  {
+    "id": "nist61-15",
+    "collection": "Security",
+    "question": "Why would responders redirect an attacker to a sandbox instead of containing them right away?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 40
+      }
+    ]
+  },
+  {
+    "id": "nist61-16",
+    "collection": "Security",
+    "question": "What do recovery operations after an incident typically include?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 41
+      }
+    ]
+  },
+  {
+    "id": "nist61-17",
+    "collection": "Security",
+    "question": "What should decide how long evidence from an incident is kept?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 37
+      }
+    ]
+  },
+  {
+    "id": "nist61-18",
+    "collection": "Security",
+    "question": "What incident types are given as examples for categorizing incidents?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 35
+      }
+    ]
+  },
+  {
+    "id": "nist61-19",
+    "collection": "Security",
+    "question": "Where can I read more about tabletop exercises?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "id": "nasa-01",
+    "collection": "Systems Engineering",
+    "question": "How does the NASA handbook define systems engineering?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "nasa-02",
+    "collection": "Systems Engineering",
+    "question": "What is the systems engineer's dilemma?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 22
+      }
+    ]
+  },
+  {
+    "id": "nasa-03",
+    "collection": "Systems Engineering",
+    "question": "What makes a system cost-effective in NASA's view?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "nasa-04",
+    "collection": "Systems Engineering",
+    "question": "What are the four methods of verifying a requirement?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 21
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 103
+      }
+    ]
+  },
+  {
+    "id": "nasa-05",
+    "collection": "Systems Engineering",
+    "question": "What is the difference between verification and validation?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 21
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 109
+      }
+    ]
+  },
+  {
+    "id": "nasa-06",
+    "collection": "Systems Engineering",
+    "question": "What happens in Phase F of a NASA project?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 19
+      }
+    ]
+  },
+  {
+    "id": "nasa-07",
+    "collection": "Systems Engineering",
+    "question": "What are the phases of the NASA project life cycle?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 18
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 28
+      }
+    ]
+  },
+  {
+    "id": "nasa-08",
+    "collection": "Systems Engineering",
+    "question": "Which quality management system have some NASA Centers certified to?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "nasa-09",
+    "collection": "Systems Engineering",
+    "question": "What is the compliance matrix used for when tailoring SE requirements?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 45
+      }
+    ]
+  },
+  {
+    "id": "nasa-10",
+    "collection": "Systems Engineering",
+    "question": "What does TRL 6 mean?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 221
+      }
+    ]
+  },
+  {
+    "id": "nasa-11",
+    "collection": "Systems Engineering",
+    "question": "Does flight-proven hardware stay at TRL 9 when it is used in a new environment?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 222
+      }
+    ]
+  },
+  {
+    "id": "nasa-12",
+    "collection": "Systems Engineering",
+    "question": "What technique does logical decomposition use to break down top-level requirements?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 72
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 73
+      }
+    ]
+  },
+  {
+    "id": "nasa-13",
+    "collection": "Systems Engineering",
+    "question": "What are technical performance measures?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 71
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 204
+      }
+    ]
+  },
+  {
+    "id": "nasa-14",
+    "collection": "Systems Engineering",
+    "question": "Who chairs the Configuration Control Board?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 158
+      }
+    ]
+  },
+  {
+    "id": "nasa-15",
+    "collection": "Systems Engineering",
+    "question": "How did NASA change its risk management approach in 2008?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 152
+      }
+    ]
+  },
+  {
+    "id": "nasa-16",
+    "collection": "Systems Engineering",
+    "question": "What is the purpose of a Human Systems Integration plan?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 254
+      }
+    ]
+  },
+  {
+    "id": "nasa-17",
+    "collection": "Systems Engineering",
+    "question": "How can a design solution be checked against the requirements before it is built?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 82
+      }
+    ]
+  },
+  {
+    "id": "nasa-18",
+    "collection": "Systems Engineering",
+    "question": "What does the requirements management process do?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 25
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 140
+      }
+    ]
+  },
+  {
+    "id": "nasa-19",
+    "collection": "Systems Engineering",
+    "question": "What is a Key Decision Point?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 27
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 194
+      }
+    ]
+  },
+  {
+    "id": "nasa-20",
+    "collection": "Systems Engineering",
+    "question": "What does the concept of operations describe?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 63
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 66
+      }
+    ]
+  },
+  {
+    "id": "nasa-21",
+    "collection": "Systems Engineering",
+    "question": "What are measures of effectiveness?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 62
+      }
+    ]
+  },
+  {
+    "id": "nasa-22",
+    "collection": "Systems Engineering",
+    "question": "When is the SEMP baselined?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 29
+      }
+    ]
+  },
+  {
+    "id": "nasa-23",
+    "collection": "Systems Engineering",
+    "question": "How is a demonstration different from a test?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 103
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 111
+      }
+    ]
+  },
+  {
+    "id": "nasa-24",
+    "collection": "Systems Engineering",
+    "question": "Should a decision matrix be documented when only one option is viable?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 178
+      }
+    ]
+  },
+  {
+    "id": "nasa-25",
+    "collection": "Systems Engineering",
+    "question": "Which processes are the crosscutting technical management processes?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 15
+      },
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "nasa-26",
+    "collection": "Systems Engineering",
+    "question": "Do all 17 systems engineering processes apply to small projects?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "nasa-27",
+    "collection": "Systems Engineering",
+    "question": "What does tailoring mean for the requirements in NPR 7123.1?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 44
+      }
+    ]
+  },
+  {
+    "id": "none-01",
+    "collection": "Security",
+    "question": "What port does SSH use by default?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-02",
+    "collection": "Security",
+    "question": "How many rounds does AES-256 use?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-03",
+    "collection": "Security",
+    "question": "What CVSS score makes a vulnerability critical?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-04",
+    "collection": "Security",
+    "question": "How long do companies have to report a data breach under GDPR?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-05",
+    "collection": "Security",
+    "question": "Which cloud provider has the largest market share?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-06",
+    "collection": "Security",
+    "question": "What is serverless computing?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-07",
+    "collection": "Security",
+    "question": "How does Kerberos issue tickets?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-08",
+    "collection": "Security",
+    "question": "How often should a company run penetration tests?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-09",
+    "collection": "Security",
+    "question": "What does a SOC 2 audit check?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-10",
+    "collection": "Security",
+    "question": "Which algorithms are safe against quantum computers?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-11",
+    "collection": "Security",
+    "question": "How does a blockchain stop transactions being altered?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-12",
+    "collection": "Security",
+    "question": "What do you need for ISO 27001 certification?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-13",
+    "collection": "Security",
+    "question": "How should firewall rules be ordered?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-14",
+    "collection": "Systems Engineering",
+    "question": "What was the budget of the James Webb Space Telescope?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-15",
+    "collection": "Systems Engineering",
+    "question": "How long is a Scrum sprint?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-16",
+    "collection": "Systems Engineering",
+    "question": "Which rocket launched Apollo 11?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-17",
+    "collection": "Systems Engineering",
+    "question": "How does the European Space Agency's project life cycle differ from NASA's?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-18",
+    "collection": "Systems Engineering",
+    "question": "What are the steps of Six Sigma DMAIC?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-19",
+    "collection": null,
+    "question": "Who won the 2022 World Cup?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "none-20",
+    "collection": null,
     "question": "What is the boiling point of ethanol?",
     "answerable": false,
     "expected": [],
-    "notes": "Off topic for the course, so the app should refuse."
+    "notes": "Not covered by any document in the open corpus."
   }
 ]

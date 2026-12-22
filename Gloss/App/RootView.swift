@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     let library: LibraryModel
+    let ask: AskModel
 
     @Environment(\.scenePhase) private var scenePhase
 
@@ -11,7 +12,7 @@ struct RootView: View {
                 LibraryView(library: library)
             }
             Tab("Ask", systemImage: "text.magnifyingglass") {
-                AskView()
+                AskView(model: ask, library: library)
             }
         }
         .onChange(of: scenePhase, initial: true) {

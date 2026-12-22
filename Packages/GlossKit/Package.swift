@@ -51,7 +51,7 @@ let package = Package(
             name: "GlossIndexTests",
             dependencies: ["GlossIndex", .product(name: "GRDB", package: "GRDB.swift")]
         ),
-        .testTarget(name: "GlossRetrieveTests", dependencies: ["GlossRetrieve"]),
+        .testTarget(name: "GlossRetrieveTests", dependencies: ["GlossCore", "GlossIndex", "GlossRetrieve"]),
         .testTarget(name: "GlossAnswerTests", dependencies: ["GlossAnswer"]),
         .testTarget(name: "GlossEvalTests", dependencies: ["gloss-eval"]),
     ]

@@ -25,7 +25,7 @@ Gloss is an iOS app that answers questions about your own documents entirely on-
 - Cloud models, accounts, sync or sharing.
 - Parsing PPTX, Keynote or DOCX. Users export slides to PDF.
 - Guaranteed accuracy on handwriting.
-- Multi-turn chat. Each question stands alone.
+- Open-ended chat. Follow-up questions work, but every answer still comes from the user’s documents and cites them.
 - Layouts tuned for iPad or Mac. They run, but aren’t optimized.
 
 ## Users and use cases
@@ -50,7 +50,7 @@ The primary user is a university student with a semester’s worth of course mat
 
 **Ask**
 
-6. **FR-6** A question box. The answer streams in, with inline citation chips like [1] [2] and a source list below showing file name and page.
+6. **FR-6** A chat-style screen with a question box. Questions and answers stay in one thread, a follow-up such as “why?” can build on the previous answer, and starting a new chat clears that context. The answer streams in, with inline citation chips like [1] [2] and a source list below showing file name and page.
 7. **FR-7** Tapping a citation opens the source at that page with the cited passage highlighted.
 8. **FR-8** If nothing clears the relevance gate, show “Couldn’t find this in your notes” and the three closest passages.
 9. **FR-9** Search-only mode returns ranked passages without generating an answer.
@@ -151,6 +151,7 @@ The pipeline has seven stages. Indexing runs the first four once per document. A
 6. **Answer.** Build the prompt: instructions, then the sources labelled S1 to S5, each with a header like `Lecture 7.pdf, p. 14`, then the question.
    - If the prompt is over the token budget, drop the lowest-ranked source until it fits.
    - Start a fresh `LanguageModelSession` per question, prewarm it when the Ask screen appears, and stream a `GlossAnswer`.
+   - For a follow-up, first rewrite it as a standalone question using the previous question and answer, then retrieve with that. Sources are retrieved again for every question, and earlier answers are never cited as a source.
 7. **Validate citations.** Discard any label that isn’t in the set of sources sent. Map the remaining labels to chunk, document, page and offsets. If the answer has text but no valid citations, label it “No supporting source” and show the retrieved passages underneath.
 
 The structured output type:
@@ -243,7 +244,7 @@ Work goes in six milestones, built and reviewed one at a time. A milestone is do
 | M0 Setup | AGENTS.md and symlinks, Xcode project, GlossKit package with empty modules, GRDB added | App launches to an empty Library; `swift test` passes in GlossKit |
 | M1 Ingest and index | Import, extraction, OCR, cleanup, chunking, embeddings, storage, progress UI, Debug stats | A 300-page PDF indexes and resumes after the app is killed; chunker and cleanup have unit tests |
 | M2 Retrieval | Hybrid search, RRF, relevance gate, search-only mode, Reader with highlight, `gloss-eval` retrieval metrics | Search returns passages, tapping opens the highlighted page, and the eval report shows Recall@5 and MRR |
-| M3 Answers | Foundation Models integration, `GlossAnswer`, prompt budget, citation validation, not-found flow, availability fallback, streaming | Citation validity is 100% in the eval report, and the app falls back cleanly when the model is unavailable |
+| M3 Answers | Foundation Models integration, `GlossAnswer`, prompt budget, citation validation, not-found flow, availability fallback, streaming, then follow-up questions | Citation validity is 100% in the eval report, including on follow-up questions, and the app falls back cleanly when the model is unavailable |
 | M4 Tuning | Run the experiments from the evaluation plan and pick defaults | README has a results table, and the defaults meet the v1 targets or the gaps are documented |
 | M5 Polish | Empty and error states, Dynamic Type, VoiceOver labels on citations, app icon, privacy manifest | A TestFlight build is uploaded |
 
@@ -254,14 +255,13 @@ Work goes in six milestones, built and reviewed one at a time. A milestone is do
 - Generate flashcards and practice questions from a collection.
 - App Intents: “Ask Gloss” in Siri and Shortcuts, and documents in Spotlight.
 - A Share extension for importing from other apps.
-- Follow-up questions that keep the previous answer as context.
 - Model-based reranking of the top 20 before the top 5 are picked.
 - A custom embedding model through Core AI, if the eval shows `NLContextualEmbedding` is the bottleneck.
 - iPad split view, with the reader beside the answer.
 
 **Open questions**
 
-- [ ] What relevance threshold to use. Set it from the M2 baseline.
+- [x] What relevance threshold to use. Set it from the M2 baseline. The baseline showed that every unanswerable question has some keyword match, so the gate as specified never refuses, and similarity alone barely separates the two groups (0.82–0.92 unanswerable, 0.86–0.95 answerable). Decision: keep the gate as specified, let the model’s `notFound` handle refusals in M3, and revisit the gate in M4.
 - [ ] What the on-device model’s context window is in iOS 27. Confirm it and set the default token budget.
 - [ ] Is `NLContextualEmbedding` good enough, or is a Core AI embedder worth the size? Decide after M4.
 - [ ] Should the index be in iCloud backups, or rebuilt from the files after a restore?

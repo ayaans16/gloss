@@ -30,6 +30,8 @@ public final class GlossStore: Sendable {
 
     let database: DatabasePool
     private let filesDirectory: URL
+    let changes: ChangeCounter
+    private let changeObservation: AnyDatabaseCancellable
 
     public init(directory: URL) throws {
         filesDirectory = directory.appending(path: "Files", directoryHint: .isDirectory)
@@ -38,6 +40,16 @@ public final class GlossStore: Sendable {
         let databaseURL = directory.appending(path: "gloss.sqlite")
         database = try DatabasePool(path: databaseURL.path(percentEncoded: false))
         try Schema.migrator.migrate(database)
+
+        let changes = ChangeCounter()
+        self.changes = changes
+        changeObservation = DatabaseRegionObservation(
+            tracking: Table("document"), Table("chunk"), Table("embedding")
+        ).start(in: database) { [changes] _ in
+            changes.stopCounting()
+        } onChange: { [changes] _ in
+            changes.increment()
+        }
 
         #if os(iOS)
         // Lets indexing continue in the background after the first unlock.
@@ -299,6 +311,12 @@ public final class GlossStore: Sendable {
                 .filter(Page.Columns.documentID == id)
                 .order(Page.Columns.number)
                 .fetchAll(db)
+        }
+    }
+
+    public func page(_ id: PageID) async throws -> Page? {
+        try await database.read { db in
+            try Page.fetchOne(db, key: id)
         }
     }
 

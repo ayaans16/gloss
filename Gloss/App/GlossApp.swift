@@ -8,7 +8,7 @@ struct GlossApp: App {
         WindowGroup {
             switch dependencies {
             case .success(let dependencies):
-                RootView(library: dependencies.library)
+                RootView(library: dependencies.library, ask: dependencies.ask)
             case .failure(let error):
                 ContentUnavailableView(
                     "Can’t Open Your Library",

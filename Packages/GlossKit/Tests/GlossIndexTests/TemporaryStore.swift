@@ -37,6 +37,7 @@ final class TemporaryStore {
     }
 
     /// Imports a text file holding the pages, and saves one chunk per page.
+    @discardableResult
     func addDocument(
         named name: String,
         pages texts: [String],
