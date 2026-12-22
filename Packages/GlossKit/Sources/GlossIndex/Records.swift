@@ -1,3 +1,4 @@
+import Foundation
 import GlossCore
 import GRDB
 
@@ -5,6 +6,8 @@ extension CollectionID: DatabaseValueConvertible {}
 extension DocumentID: DatabaseValueConvertible {}
 extension PageID: DatabaseValueConvertible {}
 extension ChunkID: DatabaseValueConvertible {}
+extension ChatID: DatabaseValueConvertible {}
+extension QuestionID: DatabaseValueConvertible {}
 extension Document.Kind: DatabaseValueConvertible {}
 extension Document.Status: DatabaseValueConvertible {}
 
@@ -150,5 +153,39 @@ extension Chunk: FetchableRecord, PersistableRecord {
         container[Columns.charStart] = characterRange.lowerBound
         container[Columns.charEnd] = characterRange.upperBound
         container[Columns.tokenEstimate] = tokenEstimate
+    }
+}
+
+extension LoggedQuestion: FetchableRecord, PersistableRecord {
+    public static let databaseTableName = "question_log"
+
+    public enum Columns {
+        static let id = Column("id")
+        static let chatID = Column("chatId")
+        static let collectionID = Column("collectionId")
+        static let question = Column("question")
+        static let answerJSON = Column("answerJSON")
+        static let createdAt = Column("createdAt")
+    }
+
+    public init(row: Row) throws {
+        let answerJSON: String = row[Columns.answerJSON]
+        self.init(
+            id: row[Columns.id],
+            chatID: row[Columns.chatID],
+            collectionID: row[Columns.collectionID],
+            question: row[Columns.question],
+            reply: try JSONDecoder().decode(SavedReply.self, from: Data(answerJSON.utf8)),
+            createdAt: row[Columns.createdAt]
+        )
+    }
+
+    public func encode(to container: inout PersistenceContainer) throws {
+        container[Columns.id] = id
+        container[Columns.chatID] = chatID
+        container[Columns.collectionID] = collectionID
+        container[Columns.question] = question
+        container[Columns.answerJSON] = String(decoding: try JSONEncoder().encode(reply), as: UTF8.self)
+        container[Columns.createdAt] = createdAt
     }
 }

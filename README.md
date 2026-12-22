@@ -4,6 +4,7 @@ Gloss answers questions about your own documents and cites the page each answer 
 
 - Import PDFs, images, text and Markdown files. Scans are read with OCR.
 - Ask in a chat, with follow-up questions. Tapping a citation opens the page with the passage highlighted.
+- Pick up an earlier chat from the history, which stays on the device.
 - If your documents don't have the answer, Gloss says so and shows the closest passages.
 - On devices without Apple Intelligence, Gloss shows the matching passages instead of a written answer.
 

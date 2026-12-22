@@ -33,6 +33,11 @@ final class LibraryModel {
         documents.filter { $0.collectionID == collection?.id }
     }
 
+    /// Documents whose text can't be searched yet.
+    var unreadCount: Int {
+        documents.count { $0.status == .queued || $0.status == .extracting }
+    }
+
     func stats() async throws -> GlossStore.Stats {
         try await store.stats()
     }

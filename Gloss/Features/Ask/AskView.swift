@@ -4,8 +4,10 @@ import SwiftUI
 struct AskView: View {
     @Bindable var model: AskModel
     let library: LibraryModel
+    let showLibrary: () -> Void
 
     @State private var path: [Passage] = []
+    @State private var isShowingHistory = false
     /// Height of the thread between the title and the question bar.
     @State private var visibleHeight: CGFloat = 0
 
@@ -15,16 +17,50 @@ struct AskView: View {
                 .navigationTitle("Ask")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
-                .safeAreaBar(edge: .bottom) { QuestionBar(model: model) }
+                .safeAreaBar(edge: .bottom) {
+                    if !hasNothingToSearch {
+                        QuestionBar(model: model, unreadCount: library.unreadCount)
+                    }
+                }
                 .navigationDestination(for: Passage.self) { passage in
                     ReaderView(passage: passage, model: model)
                 }
         }
+        .sheet(isPresented: $isShowingHistory) {
+            HistoryView(model: model)
+        }
+        .alert(
+            "History",
+            isPresented: Binding(
+                get: { model.message != nil },
+                set: { if !$0 { model.message = nil } }
+            )
+        ) {} message: {
+            Text(model.message ?? "")
+        }
         .task { model.prewarm() }
+        .onChange(of: model.isWorking) {
+            if let announcement = model.turns.last?.announcement {
+                AccessibilityNotification.Announcement(announcement).post()
+            }
+        }
+    }
+
+    private var hasNothingToSearch: Bool {
+        library.hasLoaded && library.documents.isEmpty && model.turns.isEmpty
     }
 
     @ViewBuilder private var thread: some View {
-        if model.turns.isEmpty {
+        if hasNothingToSearch {
+            ContentUnavailableView {
+                Label("Nothing to Ask About Yet", systemImage: "doc.text")
+            } description: {
+                Text("Add a document to your library, then ask about it here.")
+            } actions: {
+                Button("Go to Library", action: showLibrary)
+                    .buttonStyle(.borderedProminent)
+            }
+        } else if model.turns.isEmpty {
             ContentUnavailableView {
                 Label("Ask Your Notes", systemImage: "text.magnifyingglass")
             } description: {
@@ -65,7 +101,7 @@ struct AskView: View {
                         .onGeometryChange(for: CGFloat.self, of: \.size.height) { visibleHeight = $0 }
                         .ignoresSafeArea(.keyboard)
                 }
-                .onChange(of: model.turns.last?.id) { _, id in
+                .onChange(of: model.turns.last?.id, initial: true) { _, id in
                     guard let id else { return }
                     withAnimation { proxy.scrollTo(id, anchor: .top) }
                 }
@@ -75,21 +111,37 @@ struct AskView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
+            Button("History", systemImage: "clock.arrow.circlepath") { isShowingHistory = true }
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            SearchOptionsMenu(model: model, collections: library.collections)
             Button("New Chat", systemImage: "square.and.pencil") { model.startNewChat() }
                 .disabled(model.turns.isEmpty)
-        }
-        ToolbarItem(placement: .topBarTrailing) {
-            SearchOptionsMenu(model: model, collections: library.collections)
         }
     }
 }
 
 private struct QuestionBar: View {
     @Bindable var model: AskModel
+    let unreadCount: Int
 
     @FocusState private var isFocused: Bool
 
     var body: some View {
+        VStack(spacing: 8) {
+            if unreadCount > 0 {
+                Text("Still reading ^[\(unreadCount) document](inflect: true). Answers may miss what’s in there.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            questionBox
+        }
+        .padding(.horizontal)
+        .padding(.bottom, 8)
+    }
+
+    private var questionBox: some View {
         HStack(alignment: .bottom, spacing: 8) {
             TextField("Ask your notes", text: $model.draft, axis: .vertical)
                 .lineLimit(1...5)
@@ -113,8 +165,6 @@ private struct QuestionBar: View {
         .padding(.leading, 16)
         .padding(.trailing, 6)
         .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 24))
-        .padding(.horizontal)
-        .padding(.bottom, 8)
     }
 }
 

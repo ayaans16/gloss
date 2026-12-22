@@ -54,7 +54,7 @@ The primary user is a university student with a semester’s worth of course mat
 7. **FR-7** Tapping a citation opens the source at that page with the cited passage highlighted.
 8. **FR-8** If nothing clears the relevance gate, show “Couldn’t find this in your notes” and the three closest passages.
 9. **FR-9** Search-only mode returns ranked passages without generating an answer.
-10. **FR-10** Keep a local history of recent questions and their answers.
+10. **FR-10** Keep a local history of chats. A chat can be reopened and continued, and chats can be deleted one at a time or all at once. Replies that were stopped or failed aren’t kept.
 
 **System**
 
@@ -187,9 +187,9 @@ One SQLite database at `Application Support/gloss.sqlite`. Original files are co
 | chunk | id, documentId, pageId, pageNumber, ordinal, text, charStart, charEnd, tokenEstimate | Offsets are into `page.text` |
 | chunk_fts | text | FTS5 external content on `chunk` |
 | embedding | chunkId, modelId, modelRevision, dimension, vector | `vector` is a Float32 BLOB |
-| question_log | id, collectionId, question, answerJSON, createdAt | Local history only |
+| question_log | id, chatId, collectionId, question, answerJSON, createdAt | Local history only. `answerJSON` holds the answer and the ids of its passages, not their text |
 
-Deleting a document cascades to its pages, chunks, FTS rows and embeddings, and removes the copied file.
+Deleting a document cascades to its pages, chunks, FTS rows and embeddings, and removes the copied file. Answers already in the history stay, without their citations of that document.
 
 ## Evaluation plan
 
@@ -252,7 +252,7 @@ Work goes in six milestones, built and reviewed one at a time. A milestone is do
 | M2 Retrieval | Hybrid search, RRF, relevance gate, search-only mode, Reader with highlight, `gloss-eval` retrieval metrics | Search returns passages, tapping opens the highlighted page, and the eval report shows Recall@5 and MRR |
 | M3 Answers | Foundation Models integration, `GlossAnswer`, prompt budget, citation validation, not-found flow, availability fallback, streaming, then follow-up questions | Citation validity is 100% in the eval report, including on follow-up questions, and the app falls back cleanly when the model is unavailable |
 | M4 Tuning | Run the experiments from the evaluation plan and pick defaults | README has a results table, and the defaults meet the v1 targets or the gaps are documented |
-| M5 Polish | Empty and error states, Dynamic Type, VoiceOver labels on citations, app icon, privacy manifest | A TestFlight build is uploaded |
+| M5 Polish | Empty and error states, Dynamic Type, VoiceOver labels on citations, app icon, privacy manifest, chat history | A TestFlight build is uploaded |
 
 ## Later versions and open questions
 

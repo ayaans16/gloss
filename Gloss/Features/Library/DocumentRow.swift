@@ -5,10 +5,14 @@ import SwiftUI
 struct DocumentRow: View {
     let document: Document
     private let progress: IndexingProgress?
+    private let retry: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Ignores progress that's about another document or an earlier stage.
-    init(document: Document, progress: IndexingProgress?) {
+    init(document: Document, progress: IndexingProgress?, retry: @escaping () -> Void) {
         self.document = document
+        self.retry = retry
         let stage: IndexingProgress.Stage? = switch document.status {
         case .extracting: .reading
         case .embedding where document.errorMessage == nil: .embedding
@@ -19,25 +23,37 @@ struct DocumentRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        layout {
             Image(systemName: symbol)
                 .font(.title3)
                 .foregroundStyle(.tint)
-                .frame(width: 28)
+                .frame(minWidth: 28)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(document.title)
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                 status
                     .font(.subheadline)
                     .foregroundStyle(document.status == .failed ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
                 if let progress {
                     ProgressView(value: Double(progress.completed), total: Double(max(progress.total, 1)))
                 }
+                if document.status == .failed {
+                    Button("Try Again", action: retry)
+                        .font(.subheadline)
+                        .buttonStyle(.borderless)
+                }
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// Beside the largest text sizes, the icon would leave room for a word a line.
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
     }
 
     private var status: Text {

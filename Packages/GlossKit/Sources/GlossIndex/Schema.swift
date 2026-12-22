@@ -4,6 +4,7 @@ enum Schema {
     static var migrator: DatabaseMigrator {
         var migrator = DatabaseMigrator()
         migrator.registerMigration("v1", migrate: createTables)
+        migrator.registerMigration("v2", migrate: groupQuestionsIntoChats)
         return migrator
     }
 
@@ -78,6 +79,21 @@ enum Schema {
             t.column("question", .text).notNull()
             t.column("answerJSON", .text).notNull()
             t.column("createdAt", .datetime).notNull().indexed()
+        }
+    }
+
+    private static func groupQuestionsIntoChats(_ db: Database) throws {
+        // Nothing was ever written to the first version of this table.
+        try db.drop(table: "question_log")
+        try db.create(table: "question_log") { t in
+            t.primaryKey("id", .blob)
+            t.column("chatId", .blob).notNull().indexed()
+            t.column("collectionId", .blob)
+                .indexed()
+                .references("collection", onDelete: .setNull)
+            t.column("question", .text).notNull()
+            t.column("answerJSON", .text).notNull()
+            t.column("createdAt", .datetime).notNull()
         }
     }
 }

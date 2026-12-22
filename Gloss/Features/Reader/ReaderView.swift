@@ -31,24 +31,48 @@ struct PassageCard: View {
     let title: LocalizedStringKey
     let text: String
 
+    private static let maxExpandedHeight: CGFloat = 320
+
     @State private var isExpanded = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            Text(text.split(whereSeparator: \.isNewline).joined(separator: " "))
-                .font(.callout)
-                .lineLimit(isExpanded ? nil : 3)
+        Button { withAnimation { isExpanded.toggle() } } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                if isExpanded {
+                    // Scrolls only when the passage is too tall.
+                    ViewThatFits(in: .vertical) {
+                        passage
+                        ScrollView { passage }
+                    }
+                    .frame(maxHeight: Self.maxExpandedHeight)
+                    .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    passage.lineLimit(3)
+                }
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(.regularMaterial, in: .rect(cornerRadius: 16))
+            .contentShape(.rect)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(.regularMaterial, in: .rect(cornerRadius: 16))
+        .buttonStyle(.plain)
         .padding(.horizontal)
-        .contentShape(.rect)
-        .onTapGesture { withAnimation { isExpanded.toggle() } }
-        .accessibilityAddTraits(.isButton)
+        // Text inside a scroll view would be left out of the button's label.
+        .accessibilityLabel(Text("\(Text(title)). \(flattened)"))
         .accessibilityHint(isExpanded ? "Shows less of the passage" : "Shows the whole passage")
+    }
+
+    private var passage: some View {
+        Text(flattened)
+            .font(.callout)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var flattened: String {
+        text.split(whereSeparator: \.isNewline).joined(separator: " ")
     }
 }

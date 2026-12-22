@@ -114,7 +114,9 @@ struct LibraryView: View {
 
     private func rows(for documents: [Document]) -> some View {
         ForEach(documents) { document in
-            DocumentRow(document: document, progress: library.progress)
+            DocumentRow(document: document, progress: library.progress) {
+                Task { await library.retry(document) }
+            }
                 .swipeActions {
                     Button("Delete", systemImage: "trash", role: .destructive) {
                         Task { await library.delete(document) }
