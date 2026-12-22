@@ -12,12 +12,13 @@ import Testing
         #expect(options.results.relativePath == "Evals/results")
         #expect(options.configuration == HybridRetriever.Configuration())
         #expect(options.writesReport)
+        #expect(!options.generatesAnswers)
     }
 
     @Test func readsEveryOption() throws {
         let options = try EvalOptions(arguments: [
             "--corpus", "Evals/corpus", "--questions", "mine.json", "--results", "out",
-            "--method", "keyword", "--top-k", "8", "--threshold", "0.85", "--no-report",
+            "--method", "keyword", "--top-k", "8", "--threshold", "0.85", "--answers", "--no-report",
         ])
         #expect(options.corpus.relativePath == "Evals/corpus")
         #expect(options.questions.relativePath == "mine.json")
@@ -26,6 +27,7 @@ import Testing
         #expect(options.configuration.topK == 8)
         #expect(options.configuration.similarityThreshold == 0.85)
         #expect(!options.writesReport)
+        #expect(options.generatesAnswers)
     }
 
     @Test(arguments: [

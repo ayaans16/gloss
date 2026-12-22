@@ -1,4 +1,5 @@
 import Foundation
+import GlossAnswer
 import GlossEmbed
 import GlossIndex
 import GlossRetrieve
@@ -14,6 +15,7 @@ struct AppDependencies {
         let indexer = DocumentIndexer(store: store, embedder: embedder)
         let retriever = HybridRetriever(store: store, vectors: VectorCache(store: store), embedder: embedder)
         library = LibraryModel(store: store, indexer: indexer)
-        ask = AskModel(retriever: retriever, store: store)
+        let engine = AnswerEngine(retriever: retriever, generator: FoundationModelGenerator())
+        ask = AskModel(engine: engine, retriever: retriever, store: store)
     }
 }

@@ -1,150 +1,166 @@
 import GlossCore
-import GlossRetrieve
 import SwiftUI
 
 struct AskView: View {
     @Bindable var model: AskModel
     let library: LibraryModel
 
+    @State private var path: [Passage] = []
+    /// Height of the thread between the title and the question bar.
+    @State private var visibleHeight: CGFloat = 0
+
     var body: some View {
-        NavigationStack {
-            content
+        NavigationStack(path: $path) {
+            thread
                 .navigationTitle("Ask")
-                .searchable(text: $model.question, prompt: "Search your notes")
-                .onSubmit(of: .search) { model.submit() }
-                .onChange(of: model.question) {
-                    if model.question.isEmpty { model.clear() }
-                }
-                .onChange(of: model.scope) { model.submit() }
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        ScopeMenu(scope: $model.scope, collections: library.collections)
-                    }
-                }
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { toolbar }
+                .safeAreaBar(edge: .bottom) { QuestionBar(model: model) }
                 .navigationDestination(for: Passage.self) { passage in
                     ReaderView(passage: passage, model: model)
                 }
-                .alert(
-                    "Search Failed",
-                    isPresented: Binding { model.message != nil } set: { if !$0 { model.message = nil } },
-                    presenting: model.message
-                ) { _ in
-                    Button("OK") {}
-                } message: { message in
-                    Text(message)
-                }
         }
+        .task { model.prewarm() }
     }
 
-    @ViewBuilder private var content: some View {
-        switch model.phase {
-        case .idle:
-            ContentUnavailableView(
-                "Search Your Notes",
-                systemImage: "text.magnifyingglass",
-                description: Text("Results show the passage and the page it came from.")
-            )
-        case .searching:
-            ProgressView()
-        case .finished(let question, let result):
-            ResultsList(question: question, result: result)
-        }
-    }
-}
-
-private struct ResultsList: View {
-    let question: String
-    let result: RetrievalResult
-
-    /// When nothing clears the relevance gate, only the closest few are shown.
-    private static let closestCount = 3
-
-    var body: some View {
-        if result.passages.isEmpty {
-            ContentUnavailableView.search(text: question)
+    @ViewBuilder private var thread: some View {
+        if model.turns.isEmpty {
+            ContentUnavailableView {
+                Label("Ask Your Notes", systemImage: "text.magnifyingglass")
+            } description: {
+                Text(model.writesAnswers
+                    ? "Answers come only from your documents and cite the page."
+                    : "Search shows the passage and the page it came from.")
+                if let notice = model.availability.notice { Text(notice) }
+            }
         } else {
-            List {
-                Section {
-                    ForEach(passages, id: \.passage.id) { retrieved in
-                        NavigationLink(value: retrieved.passage) {
-                            PassageRow(passage: retrieved.passage)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        if let notice = model.availability.notice {
+                            Text(notice)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        ForEach(model.turns) { turn in
+                            // The newest question can only scroll to the top if
+                            // there's a screenful below it.
+                            TurnView(turn: turn) { path.append($0) }
+                                .padding(.top, 12)
+                                .frame(
+                                    minHeight: turn.id == model.turns.last?.id ? visibleHeight : nil,
+                                    alignment: .top
+                                )
+                                .id(turn.id)
                         }
                     }
-                } header: {
-                    if !result.isRelevant {
-                        Text("Couldn’t find this in your notes. The closest passages are:")
-                            .textCase(nil)
-                    }
-                } footer: {
-                    if !result.usedVectorSearch {
-                        Text("Matched by keyword only. Searching by meaning starts once the language model is ready.")
-                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                }
+                .scrollDismissesKeyboard(.interactively)
+                .background {
+                    // Sending a question closes the keyboard, so its height
+                    // doesn't count.
+                    Color.clear
+                        .onGeometryChange(for: CGFloat.self, of: \.size.height) { visibleHeight = $0 }
+                        .ignoresSafeArea(.keyboard)
+                }
+                .onChange(of: model.turns.last?.id) { _, id in
+                    guard let id else { return }
+                    withAnimation { proxy.scrollTo(id, anchor: .top) }
                 }
             }
         }
     }
 
-    private var passages: ArraySlice<RetrievedPassage> {
-        result.isRelevant ? result.passages[...] : result.passages.prefix(Self.closestCount)
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button("New Chat", systemImage: "square.and.pencil") { model.startNewChat() }
+                .disabled(model.turns.isEmpty)
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            SearchOptionsMenu(model: model, collections: library.collections)
+        }
     }
 }
 
-private struct PassageRow: View {
-    let passage: Passage
+private struct QuestionBar: View {
+    @Bindable var model: AskModel
+
+    @FocusState private var isFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(passage.document.title)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
-                Spacer()
-                Text(passage.location)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize()
+        HStack(alignment: .bottom, spacing: 8) {
+            TextField("Ask your notes", text: $model.draft, axis: .vertical)
+                .lineLimit(1...5)
+                .focused($isFocused)
+                .padding(.vertical, 10)
+            Group {
+                if model.isWorking {
+                    Button("Stop", systemImage: "stop.circle.fill") { model.stop() }
+                } else {
+                    Button("Send", systemImage: "arrow.up.circle.fill") {
+                        isFocused = false
+                        model.submit()
+                    }
+                    .disabled(!model.canSubmit)
+                }
             }
-            Text(passage.chunk.text.split(whereSeparator: \.isNewline).joined(separator: " "))
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .lineLimit(4)
+            .labelStyle(.iconOnly)
+            .font(.title)
+            .padding(.vertical, 4)
         }
-        .padding(.vertical, 2)
-        .accessibilityElement(children: .combine)
+        .padding(.leading, 16)
+        .padding(.trailing, 6)
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 24))
+        .padding(.horizontal)
+        .padding(.bottom, 8)
     }
 }
 
-private struct ScopeMenu: View {
-    @Binding var scope: SearchScope
+private struct SearchOptionsMenu: View {
+    @Bindable var model: AskModel
     let collections: [DocumentCollection]
 
     var body: some View {
         Menu {
-            Picker("Search In", selection: $scope) {
+            Picker("Search In", selection: $model.scope) {
                 Text("All Documents").tag(SearchScope.allDocuments)
                 ForEach(collections) { collection in
                     Text(collection.name).tag(SearchScope.collection(collection.id))
                 }
             }
+            if model.availability == .available {
+                Divider()
+                Toggle("Passages Only", systemImage: "text.quote", isOn: $model.prefersPassagesOnly)
+            }
         } label: {
-            Label("Search In", systemImage: scope == .allDocuments
+            Label("Search In", systemImage: model.scope == .allDocuments
                 ? "line.3.horizontal.decrease.circle"
                 : "line.3.horizontal.decrease.circle.fill")
         }
         .onChange(of: collections) {
-            if case .collection(let id) = scope, !collections.contains(where: { $0.id == id }) {
-                scope = .allDocuments
+            if case .collection(let id) = model.scope, !collections.contains(where: { $0.id == id }) {
+                model.scope = .allDocuments
             }
         }
     }
 }
 
-extension Passage {
-    /// "Page 4" for PDFs and images, "Section 2" for text files.
-    var location: String {
-        switch document.kind {
-        case .pdf, .image: "Page \(chunk.pageNumber)"
-        case .text, .markdown: "Section \(chunk.pageNumber)"
+extension GeneratorAvailability {
+    /// Why there are no written answers. Nil when there are.
+    var notice: String? {
+        switch self {
+        case .available:
+            nil
+        case .deviceNotEligible:
+            "This device can’t write answers because it doesn’t support Apple Intelligence. You’ll see matching passages instead."
+        case .appleIntelligenceOff:
+            "Turn on Apple Intelligence in Settings to get written answers. Until then, you’ll see matching passages."
+        case .modelNotReady:
+            "The answer model is still downloading. Until it’s ready, you’ll see matching passages."
+        case .unavailable:
+            "Written answers aren’t available right now. You’ll see matching passages instead."
         }
     }
 }

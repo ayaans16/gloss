@@ -36,6 +36,21 @@ import Testing
         #expect((0.15...0.25).contains(share))
     }
 
+    @Test func followUpsCoverAnswerableAndUnanswerableQuestions() {
+        let followUps = questions.filter { $0.follows != nil }
+        #expect(followUps.contains { $0.answerable })
+        #expect(followUps.contains { !$0.answerable })
+    }
+
+    @Test func followUpsHaveToComeAfterTheirQuestion() throws {
+        let first = EvalQuestion(id: "a", collection: nil, question: "?", answerable: false, expected: [], notes: nil)
+        let second = EvalQuestion(
+            id: "b", collection: nil, question: "Why?", answerable: false, expected: [], notes: nil, follows: "a"
+        )
+        try GlossEval.check([first, second], corpus: nil)
+        #expect(throws: GlossEval.EvalError.self) { try GlossEval.check([second, first], corpus: nil) }
+    }
+
     @Test func checkFindsProblems() {
         let source = EvalQuestion.Source(file: "Missing.pdf", page: 0)
         let questions = [

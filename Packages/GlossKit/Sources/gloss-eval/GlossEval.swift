@@ -1,4 +1,5 @@
 import Foundation
+import GlossAnswer
 import GlossCore
 import GlossEmbed
 import GlossIndex
@@ -11,11 +12,18 @@ struct GlossEval {
 
     enum EvalError: Error, CustomStringConvertible {
         case invalidQuestions([String])
+        case modelUnavailable(GeneratorAvailability)
 
         var description: String {
             switch self {
             case .invalidQuestions(let problems):
                 "The question set has problems:\n" + problems.map { "  \($0)" }.joined(separator: "\n")
+            case .modelUnavailable(.appleIntelligenceOff):
+                "Answers need Apple Intelligence. Turn it on in System Settings, then wait for the model to download."
+            case .modelUnavailable(.modelNotReady):
+                "The answer model is still downloading. Try again later."
+            case .modelUnavailable:
+                "This Mac can't run the answer model."
             }
         }
     }
@@ -37,6 +45,10 @@ struct GlossEval {
     static func run(_ options: EvalOptions) async throws {
         let questions = try JSONDecoder().decode([EvalQuestion].self, from: Data(contentsOf: options.questions))
         try check(questions, corpus: nil)
+        let generator = FoundationModelGenerator()
+        if options.generatesAnswers, generator.availability != .available {
+            throw EvalError.modelUnavailable(generator.availability)
+        }
 
         let directory = FileManager.default.temporaryDirectory.appending(path: "gloss-eval-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -59,8 +71,8 @@ struct GlossEval {
         )
 
         var outcomes: [QuestionOutcome] = []
-        for question in questions {
-            let scope = question.collection.flatMap { collections[$0] }.map(SearchScope.collection) ?? .allDocuments
+        for question in questions where question.follows == nil {
+            let scope = scope(of: question, in: collections)
             let start = ContinuousClock.now
             let result = try await retriever.retrieve(question.question, in: scope)
             let elapsed = ContinuousClock.now - start
@@ -75,8 +87,17 @@ struct GlossEval {
                 bestSimilarity: result.bestSimilarity,
                 keywordMatchCount: result.keywordMatchCount,
                 isRelevant: result.isRelevant,
-                milliseconds: Double(elapsed.components.attoseconds) / 1e15 + Double(elapsed.components.seconds) * 1000
+                milliseconds: elapsed.milliseconds
             ))
+        }
+
+        var answers: EvalReport.Answers?
+        if options.generatesAnswers {
+            var configured = retriever
+            configured.configuration = options.configuration
+            let engine = AnswerEngine(retriever: configured, generator: generator)
+            let answered = await AnswerRun(engine: engine).run(questions) { scope(of: $0, in: collections) }
+            answers = EvalReport.Answers(system: ProcessInfo.processInfo.operatingSystemVersionString, outcomes: answered)
         }
 
         let report = EvalReport(
@@ -88,7 +109,8 @@ struct GlossEval {
             metrics: RetrievalMetrics(outcomes: outcomes, topK: options.configuration.topK),
             thresholds: ThresholdResult.sweep(outcomes, countingKeywords: true),
             similarityOnlyThresholds: ThresholdResult.sweep(outcomes, countingKeywords: false),
-            questions: outcomes
+            questions: outcomes,
+            answers: answers
         )
         let previous = EvalReport.latest(in: options.results, excluding: report.name)
         print("")
@@ -99,6 +121,10 @@ struct GlossEval {
         }
     }
 
+    private static func scope(of question: EvalQuestion, in collections: [String: CollectionID]) -> SearchScope {
+        question.collection.flatMap { collections[$0] }.map(SearchScope.collection) ?? .allDocuments
+    }
+
     /// Checks the questions on their own, and against the corpus if it's given.
     static func check(
         _ questions: [EvalQuestion],
@@ -107,6 +133,9 @@ struct GlossEval {
         var problems: [String] = []
         var seen: Set<String> = []
         for question in questions {
+            if let previous = question.follows, !seen.contains(previous) {
+                problems.append("\(question.id) follows \(previous), which doesn't come before it.")
+            }
             if !seen.insert(question.id).inserted {
                 problems.append("\(question.id) is used more than once.")
             }
@@ -125,5 +154,11 @@ struct GlossEval {
             }
         }
         guard problems.isEmpty else { throw EvalError.invalidQuestions(problems) }
+    }
+}
+
+extension Duration {
+    var milliseconds: Double {
+        Double(components.attoseconds) / 1e15 + Double(components.seconds) * 1000
     }
 }

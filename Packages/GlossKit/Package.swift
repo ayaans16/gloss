@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "GlossKit",
-    platforms: [.iOS(.v27), .macOS(.v27)],
+    platforms: [.iOS(.v27), .macOS("26.4")],
     products: [
         .library(
             name: "GlossKit",
@@ -52,7 +52,7 @@ let package = Package(
             dependencies: ["GlossIndex", .product(name: "GRDB", package: "GRDB.swift")]
         ),
         .testTarget(name: "GlossRetrieveTests", dependencies: ["GlossCore", "GlossIndex", "GlossRetrieve"]),
-        .testTarget(name: "GlossAnswerTests", dependencies: ["GlossAnswer"]),
-        .testTarget(name: "GlossEvalTests", dependencies: ["gloss-eval"]),
+        .testTarget(name: "GlossAnswerTests", dependencies: ["GlossCore", "GlossRetrieve", "GlossAnswer"]),
+        .testTarget(name: "GlossEvalTests", dependencies: ["GlossCore", "GlossRetrieve", "GlossAnswer", "gloss-eval"]),
     ]
 )

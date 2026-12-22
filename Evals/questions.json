@@ -1170,5 +1170,127 @@
     "answerable": false,
     "expected": [],
     "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "follow-01",
+    "follows": "nist63b-08",
+    "collection": "Security",
+    "question": "What about AAL3?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 20
+      }
+    ]
+  },
+  {
+    "id": "follow-02",
+    "follows": "nist63b-02",
+    "collection": "Security",
+    "question": "When should it make me change it anyway?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "follow-03",
+    "follows": "nist63b-01",
+    "collection": "Security",
+    "question": "What if it's used together with a second factor?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "follow-04",
+    "follows": "nist63b-18",
+    "collection": "Security",
+    "question": "And how many digits if it's sent to me instead?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-63B-4.pdf",
+        "page": 59
+      }
+    ]
+  },
+  {
+    "id": "follow-05",
+    "follows": "nist145-04",
+    "collection": "Security",
+    "question": "And what about SaaS?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "follow-06",
+    "follows": "nist145-05",
+    "collection": "Security",
+    "question": "How is that different from a private one?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-145.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "follow-07",
+    "follows": "nist61-02",
+    "collection": "Security",
+    "question": "Which of those make up incident response itself?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NIST SP 800-61r3.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "follow-08",
+    "follows": "nasa-10",
+    "collection": "Systems Engineering",
+    "question": "And 9?",
+    "answerable": true,
+    "expected": [
+      {
+        "file": "NASA Systems Engineering Handbook.pdf",
+        "page": 221
+      }
+    ]
+  },
+  {
+    "id": "follow-09",
+    "follows": "nist63b-03",
+    "collection": "Security",
+    "question": "Which one is the best to buy?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
+  },
+  {
+    "id": "follow-10",
+    "follows": "nasa-06",
+    "collection": "Systems Engineering",
+    "question": "How much does that usually cost?",
+    "answerable": false,
+    "expected": [],
+    "notes": "Not covered by any document in the open corpus."
   }
 ]

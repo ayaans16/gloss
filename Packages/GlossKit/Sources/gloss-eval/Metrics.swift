@@ -58,7 +58,7 @@ struct RetrievalMetrics: Codable, Hashable {
         latencyP95 = Self.percentile(0.95, of: latencies)
     }
 
-    private static func share(_ count: Int, of total: Int) -> Double {
+    static func share(_ count: Int, of total: Int) -> Double {
         total == 0 ? 0 : Double(count) / Double(total)
     }
 

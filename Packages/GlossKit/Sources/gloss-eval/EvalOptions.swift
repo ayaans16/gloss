@@ -26,6 +26,8 @@ struct EvalOptions: Equatable {
           --method <name>      hybrid, vector or keyword. Default: hybrid
           --top-k <n>          Passages kept per question. Default: 5
           --threshold <x>      Similarity that counts as found. Default: the app's
+          --answers            Also generate answers with the on-device model and
+                               score them. Takes several minutes
           --no-report          Print the summary without writing a report
         """
 
@@ -33,6 +35,7 @@ struct EvalOptions: Equatable {
     var questions = URL(filePath: "Evals/questions.json")
     var results = URL(filePath: "Evals/results")
     var configuration = HybridRetriever.Configuration()
+    var generatesAnswers = false
     var writesReport = true
     var showsHelp = false
 
@@ -66,6 +69,8 @@ struct EvalOptions: Equatable {
                     throw .invalidValue(option: option, value: text)
                 }
                 configuration.similarityThreshold = threshold
+            case "--answers":
+                generatesAnswers = true
             case "--no-report":
                 writesReport = false
             case "--help", "-h":

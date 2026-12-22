@@ -15,4 +15,25 @@ struct EvalQuestion: Codable, Identifiable, Hashable, Sendable {
     /// Pages that answer the question. Any one of them counts.
     let expected: [Source]
     let notes: String?
+    /// ID of the question this one follows up on. It has to come earlier in the
+    /// file. Follow-ups only make sense with `--answers`.
+    let follows: String?
+
+    init(
+        id: String,
+        collection: String?,
+        question: String,
+        answerable: Bool,
+        expected: [Source],
+        notes: String?,
+        follows: String? = nil
+    ) {
+        self.id = id
+        self.collection = collection
+        self.question = question
+        self.answerable = answerable
+        self.expected = expected
+        self.notes = notes
+        self.follows = follows
+    }
 }

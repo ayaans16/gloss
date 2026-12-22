@@ -2,9 +2,13 @@ import Foundation
 import GlossCore
 import GlossIndex
 
+public protocol Retriever: Sendable {
+    func retrieve(_ question: String, in scope: SearchScope) async throws -> RetrievalResult
+}
+
 /// Finds the passages that best match a question, combining vector search with
 /// BM25 keyword search.
-public struct HybridRetriever: Sendable {
+public struct HybridRetriever: Retriever {
     public struct Configuration: Hashable, Sendable {
         public enum Method: String, CaseIterable, Hashable, Sendable {
             case hybrid

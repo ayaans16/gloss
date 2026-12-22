@@ -159,16 +159,18 @@ The structured output type:
 ```swift
 @Generable
 struct GlossAnswer {
-    @Guide(description: "Answer in 1 to 4 sentences, using only the sources.")
+    @Guide(description: "True if the sources do not state the answer to the question.")
+    var notFound: Bool
+
+    @Guide(description: "Answer in 1 to 4 sentences, using only the sources. Empty if notFound is true.")
     var answer: String
 
     @Guide(description: "Labels of the sources that support the answer, such as S1 or S3.")
     var citations: [String]
-
-    @Guide(description: "True if the sources do not contain the answer.")
-    var notFound: Bool
 }
 ```
+
+`notFound` comes first because the model fills in the fields in order. When it came last, the model had already written an answer, often from memory, and rarely took it back.
 
 Instructions to the model, in summary: answer only from the sources; cite every claim with source labels; if the sources don’t answer the question, set `notFound` and leave `answer` empty; never use outside knowledge.
 
@@ -204,6 +206,8 @@ Every retrieval or prompt change is judged by the eval report, not by eye. The `
   "notes": ""
 }
 ```
+
+Follow-up questions add `"follows": "<id>"`, naming the question they build on. They only count towards answer metrics, which `gloss-eval --answers` reports. That needs a Mac with Apple Intelligence turned on.
 
 **Corpus.** Real course material lives in `Evals/corpus/` and is gitignored. A small set of openly licensed PDFs is checked in so the eval runs on a clean clone.
 
@@ -262,7 +266,7 @@ Work goes in six milestones, built and reviewed one at a time. A milestone is do
 **Open questions**
 
 - [x] What relevance threshold to use. Set it from the M2 baseline. The baseline showed that every unanswerable question has some keyword match, so the gate as specified never refuses, and similarity alone barely separates the two groups (0.82–0.92 unanswerable, 0.86–0.95 answerable). Decision: keep the gate as specified, let the model’s `notFound` handle refusals in M3, and revisit the gate in M4.
-- [ ] What the on-device model’s context window is in iOS 27. Confirm it and set the default token budget.
+- [ ] What the on-device model’s context window is in iOS 27. Confirm it and set the default token budget. The app reads the window at runtime and by default gives the prompt all of it except 600 tokens kept for the answer. macOS 26.6 reports 4,096 tokens. An iPhone on iOS 27 hasn’t been checked.
 - [ ] Is `NLContextualEmbedding` good enough, or is a Core AI embedder worth the size? Decide after M4.
 - [ ] Should the index be in iCloud backups, or rebuilt from the files after a restore?
 - [ ] Are collections required, or optional with an “All documents” default?

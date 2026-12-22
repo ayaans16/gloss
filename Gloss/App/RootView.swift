@@ -18,6 +18,7 @@ struct RootView: View {
         .onChange(of: scenePhase, initial: true) {
             if scenePhase == .active {
                 library.indexPendingDocuments()
+                ask.refreshAvailability()
             }
         }
     }

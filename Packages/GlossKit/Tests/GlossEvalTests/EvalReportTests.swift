@@ -43,6 +43,30 @@ import Testing
         #expect(markdown.contains("| hit | hit | A.pdf p1 | not found | A.pdf p2 |"))
     }
 
+    @Test func markdownScoresAnswersAndListsWrongOnes() {
+        var report = report()
+        #expect(!report.markdown(comparedWith: nil).contains("## Answers"))
+
+        let source = EvalQuestion.Source(file: "A.pdf", page: 1)
+        let right = AnswerRecord(
+            id: "right", follows: nil, searchedQuestion: "?", answerable: true, expected: [source],
+            verdict: .answered, answer: "Yes.", cited: [source], validCitationCount: 1, error: nil, milliseconds: 2000
+        )
+        let wrong = AnswerRecord(
+            id: "wrong", follows: "right", searchedQuestion: "Why yes?", answerable: false, expected: [],
+            verdict: .answered, answer: "Because | so.", cited: [source], validCitationCount: 1, error: nil,
+            milliseconds: 2000
+        )
+        report.answers = .init(system: "Version 27", outcomes: [right, wrong])
+
+        let markdown = report.markdown(comparedWith: nil)
+        #expect(markdown.contains("| Metric | All 2 | 1 follow-ups | Target |"))
+        #expect(markdown.contains("| Citation validity | 1.000 | 1.000 | 1.000 |"))
+        #expect(markdown.contains("| Not-found accuracy | 0.500 | 0.000 | 0.800 |"))
+        #expect(markdown.contains("| wrong | Why yes? | answered |  | A.pdf p1 | Because \\| so. |"))
+        #expect(!markdown.contains("| right |"))
+    }
+
     @Test func writesJSONAndMarkdownAndFindsTheLatestOtherReport() throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: "gloss-eval-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
